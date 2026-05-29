@@ -36,10 +36,9 @@
 
 ## Phase 4 — Nhận diện cử chỉ
 
-* [x] Xác định ngón tay đang mở hoặc đóng.
-* [x] Tính góc giữa các khớp ngón tay.
-* [x] Tính vector hướng của từng ngón tay.
-* [x] Viết logic nhận diện gesture bằng tay, không dùng classifier sẵn.
+* [x] Chuẩn hóa dữ liệu tọa độ landmark.
+* [x] Khởi tạo mô hình mạng nơ-ron (CNN + MLP).
+* [x] Chạy dự đoán với TensorFlow Lite (TFLite).
 * [x] Ánh xạ gesture sang hành động.
 * [x] Test các gesture cơ bản:
 
@@ -49,12 +48,12 @@
 * [x] Xử lý trường hợp nhận diện sai hoặc không đủ landmarks.
 
 ## Phase 4.5 — Trình diễn Huấn luyện Mạng Nơ-ron (Jupyter Notebook)
-* [ ] **Bước 1**: Đọc dữ liệu (Data Representation - Vectors). Phân chia tập Train/Test (Tránh Over-fitting).
-* [ ] **Bước 2**: Khởi tạo Mạng Nơ-ron (Feed-forward, Input/Hidden/Output layers).
-* [ ] **Bước 3**: Cấu hình hàm Kích hoạt (Transfer Functions: ReLU, Softmax).
-* [ ] **Bước 4**: Cấu hình luật học & Hàm mất mát (Learning Rule & Error Estimation: Back-propagation, Cross-Entropy).
-* [ ] **Bước 5**: Huấn luyện (Training) và vẽ biểu đồ đánh giá (Evaluation).
-* [ ] **Bước 6**: Xuất mô hình (Export Model).
+* [x] **Bước 1**: Đọc dữ liệu (Data Representation - Vectors). Phân chia tập Train/Test (Tránh Over-fitting).
+* [x] **Bước 2**: Khởi tạo Mạng Nơ-ron (Feed-forward, Input/Hidden/Output layers).
+* [x] **Bước 3**: Cấu hình hàm Kích hoạt (Transfer Functions: ReLU, Softmax).
+* [x] **Bước 4**: Cấu hình luật học & Hàm mất mát (Learning Rule & Error Estimation: Back-propagation, Cross-Entropy).
+* [x] **Bước 5**: Huấn luyện (Training) và vẽ biểu đồ đánh giá (Evaluation).
+* [x] **Bước 6**: Xuất mô hình (Export Model).
 
 ## Phase 5 — Giao tiếp IoT
 
@@ -78,13 +77,13 @@
 
 ## Phase 7 — Giao diện demo
 
-* [ ] Hiển thị camera realtime.
-* [ ] Hiển thị skeleton tay.
-* [ ] Hiển thị tên gesture hiện tại.
+* [x] Hiển thị camera realtime.
+* [x] Hiển thị skeleton tay.
+* [x] Hiển thị tên gesture hiện tại.
 * [ ] Hiển thị trạng thái thiết bị IoT.
-* [ ] Hiển thị FPS realtime.
-* [ ] Bố cục giao diện dễ nhìn, dễ demo.
-* [ ] Kiểm tra giao diện không bị lag mạnh.
+* [x] Hiển thị FPS realtime.
+* [x] Bố cục giao diện dễ nhìn, dễ demo.
+* [x] Kiểm tra giao diện không bị lag mạnh.
 
 ## Phase 8 — Đánh giá hệ thống
 

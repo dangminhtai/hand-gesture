@@ -11,7 +11,7 @@ Hệ thống hướng tới mô hình nhà thông minh, trong đó các cử ch�
 * Nhận diện bàn tay realtime từ webcam.
 * Trích xuất 21 landmarks của bàn tay bằng MediaPipe.
 * Tiền xử lý ảnh để cải thiện chất lượng nhận diện.
-* Xây dựng logic nhận diện cử chỉ tay bằng tay, không dùng classifier có sẵn.
+* Xây dựng mô hình Machine Learning (CNN+MLP) để phân loại cử chỉ tay thay vì tính toán hình học thủ công.
 * Gửi lệnh điều khiển sang thiết bị IoT trong mô phỏng Cisco Packet Tracer.
 * Hiển thị giao diện demo có camera, skeleton tay, tên gesture, trạng thái thiết bị và FPS.
 * Đánh giá hiệu năng hệ thống theo độ chính xác, độ trễ và khả năng hoạt động trong nhiều điều kiện ánh sáng.
@@ -23,14 +23,14 @@ Hệ thống hướng tới mô hình nhà thông minh, trong đó các cử ch�
 * Webcam capture bằng OpenCV.
 * Nhận diện tay và vẽ skeleton.
 * Xử lý ảnh: grayscale, Gaussian blur, threshold, morphology, giảm nhiễu, cải thiện ánh sáng.
-* Nhận diện gesture dựa trên logic hình học của landmarks.
+* Nhận diện gesture thông qua mô hình Neural Network (TensorFlow Lite).
 * Giao tiếp với mô phỏng IoT bằng Serial, MQTT hoặc HTTP.
 * Điều khiển các thiết bị trong Packet Tracer.
 * Giao diện hiển thị kết quả realtime.
 
 ### 3.2. Out-of-scope
 
-* Huấn luyện mô hình deep learning mới để phân loại gesture.
+* Huấn luyện mô hình deep learning phức tạp (như LSTM, Transformer) cho video/chuỗi khung hình. Mọi nhận diện đều xử lý trên frame tĩnh.
 * Điều khiển thiết bị IoT vật lý ngoài môi trường mô phỏng.
 * Nhận diện đa người dùng cùng lúc.
 * Nhận diện gesture phức tạp ở mức ngôn ngữ ký hiệu đầy đủ.
@@ -54,9 +54,8 @@ Hệ thống hướng tới mô hình nhà thông minh, trong đó các cử ch�
 
 ### 4.3. Nhận diện gesture
 
-* Hệ thống phải xác định ngón tay nào đang mở hoặc đóng.
-* Hệ thống phải tính toán góc giữa các khớp ngón tay.
-* Hệ thống phải dùng vector hình học của landmarks để phân loại gesture.
+* Hệ thống phải chuẩn hóa tọa độ của 21 landmarks.
+* Hệ thống phải dùng mô hình mạng nơ-ron (CNN + MLP) để phân loại.
 * Hệ thống phải ánh xạ gesture sang hành động điều khiển.
 
 Ví dụ:
