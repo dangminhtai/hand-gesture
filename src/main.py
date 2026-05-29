@@ -4,6 +4,7 @@ import time
 from core.hand_detector import HandDetector
 from core.image_processor import ImageProcessor
 from core.gesture_recognizer_ml import NeuralGestureRecognizer
+from core.iot_controller import IoTController
 
 CAMERA_INDEX = 0
 FPS_SLEEP = 0.1
@@ -13,6 +14,7 @@ COLOR_RED = (0, 0, 255)
 COLOR_YELLOW = (0, 255, 255)
 COLOR_GREEN = (0, 255, 0)
 COLOR_WHITE = (255, 255, 255)
+COLOR_CYAN = (255, 255, 0)
 
 def main():
     cap = cv2.VideoCapture(CAMERA_INDEX)
@@ -24,6 +26,7 @@ def main():
     detector = HandDetector()
     processor = ImageProcessor()
     recognizer = NeuralGestureRecognizer()
+    iot = IoTController()
     pTime = 0
 
     while True:
@@ -60,12 +63,14 @@ def main():
             if action_text:
                 cv2.putText(img_drawn, f'Action : {action_text}', (10, 140), 
                             cv2.FONT_HERSHEY_PLAIN, 2, COLOR_YELLOW, 3)
+                iot.send_action(action_text)
 
         cTime = time.time()
         fps = 1 / (cTime - pTime) if pTime > 0 else 0
         pTime = cTime
         
         cv2.putText(img_drawn, f'FPS: {int(fps)}', (10, 50), cv2.FONT_HERSHEY_PLAIN, 2, COLOR_GREEN, 2)
+        cv2.putText(img_drawn, iot.get_status_text(), (10, 180), cv2.FONT_HERSHEY_PLAIN, 2, COLOR_CYAN, 2)
         cv2.putText(mask_bgr, 'Binary Mask', (10, 50), cv2.FONT_HERSHEY_PLAIN, 2, COLOR_WHITE, 2)
 
         combined = np.hstack((img_drawn, mask_bgr))
@@ -74,6 +79,7 @@ def main():
         if cv2.waitKey(1) & 0xFF == ord('q'):
             break
 
+    iot.disconnect()
     cap.release()
     cv2.destroyAllWindows()
 

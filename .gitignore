@@ -13,3 +13,4 @@ env/
 # *.tflite
 # *.keras
 # *.task
+docs
