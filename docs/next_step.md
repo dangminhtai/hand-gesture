@@ -1,0 +1,1 @@
+- nâng cấp từ nhận diện tĩnh (42 feature vector bằng MLP) sang nhận diện động qua nhiều frame (dùng CNN Matrix 90x21)
