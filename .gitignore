@@ -1,0 +1,15 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Virtual Environments
+venv/
+env/
+
+# Large files
+*.pdf
+
+# Model checkpoints (nếu không muốn push model nặng lên)
+# *.tflite
+# *.keras
+# *.task
