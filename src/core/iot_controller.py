@@ -32,8 +32,9 @@ class IoTController:
     def _accept_loop(self):
         while True:
             try:
-                self.client, _ = self._server.accept()
+                self.client, addr = self._server.accept()
                 self.connected = True
+                print(f"[IoT] PT connected: {addr[0]}")
             except socket.timeout:
                 continue
             except OSError:
@@ -51,6 +52,7 @@ class IoTController:
             return
         try:
             self.client.sendall((cmd + "\n").encode())
+            print(f"[IoT] >> {cmd}")
         except (BrokenPipeError, ConnectionResetError, OSError):
             self.connected = False
             self.client = None
